@@ -1,6 +1,6 @@
 # 任务审查与返工单写法
 
-本文件供 `master` 在**验收 worker 汇报、记录审查结论或打回返工**时按需读取。目录命名总约见 `references/task-card.md`，极简 3 步验收与禁重跑红线见 `references/master.md`。
+本文件供 `master` 在**验收 worker 汇报、记录审查结论或打回返工**时按需读取。目录命名总约见 `references/task-card.md`，验收步骤与禁重跑红线见 `../ata-execution/SKILL.md`。
 
 ## 一、审查记录（`review-NN.md`）
 
