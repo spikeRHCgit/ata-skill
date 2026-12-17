@@ -63,6 +63,12 @@ npx skills@latest add spikeRHCgit/ata-skill -s ata
 
 身份未指明时，Agent 会先确认：「这次我是 ata 的 master 还是 worker？」
 
+## 如何安排一次交付
+
+master 先写出一条能试用的路径和关键反例。实施 worker 用最小的定向验证证明行为，报告中留下版本、变更、证据和限制。复杂交互先看代表性画面，规则变更优先用改前失败、改后通过的同一检查。
+
+存在账号隔离、数据丢失等风险时，可由另一位外部 worker 按原标准独立验收。用例可以提前准备，执行时核准同一交付版本。master 复核后区分实施缺陷、证据缺口和中断续作，只处理缺口。使用方法见[任务卡](ata/references/task-card.md)和[审查规则](ata/references/task-review.md)。
+
 ## 更新
 
 ```powershell
