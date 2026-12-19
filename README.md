@@ -1,81 +1,53 @@
-# ata-skill
+# aTa
 
-`aTa` 是一套跨 Agent 协作协议与配套文档 Skill 套件，将参与项目的 Agent 分为两种角色：
+aTa 是一套供多个 Agent 协作开发的 Skill。你和 master 确定目标与授权范围，master 安排工作、核对证据并负责最终判断。具体开发默认委托给外部独立 worker，master 也可以直接制作原型、排查关键问题或处理小修复。
 
-- **master**：直接与用户对话，负责方向对齐、计划、任务拆分、派发、按证据验收、Git 管理与文档维护。
-- **worker**：在任务卡划定的写入范围内施工、验证，并在同目录独立汇报文件中交付可审计的机器证据。
+## 开始使用
 
-这套多 Skill 结构把核心协议、阶段工作流、项目文档体系和通用能力解耦，支持按需组合安装。
+在项目工作区启用 `ata`，说明当前身份和希望推进到哪里。
 
-## 当前状态
+> 启用 ata，担任 master。接手当前项目，先核对现场与当前阶段，简要说明下一步。
 
-v0.3 多 Skill 套件初步收口，进入真实项目实战验证阶段；后续依据实际运行反馈持续迭代。
+master 按项目入口、有效计划、当前状态与实际产物判断阶段。只需讨论时可以要求只读。首次接入已有项目会先核对原有文档、在途任务与工作区改动。
 
-## 套件结构
+默认由用户把 master 给出的指令转交给另一个独立 Agent。下面以首轮任务为例。
 
-```text
-ata-skill/
-├── ata/                  # 核心协议入口：master / worker 角色卡及按需运行态参考（status / task-card / task-review / lessons）
-├── ata-init/             # 工作流：项目初始化与已有项目接入
-├── ata-planning/         # 工作流：主线规划与方案拍板
-├── ata-execution/        # 工作流：拆卡派发、验收返工与主线收口
-├── ata-documents/        # 项目长效文档路由与写法（PROJECT_PLAN / ADR / module_map 及通用文档衔接）
-├── to-plan/              # 通用能力：编写独立可执行的工作计划
-├── to-spec/              # 通用能力：编写代码项目开发规范（工程护栏与代码标准）
-├── scratchpad/           # 通用能力：轻量工作速记本的记录、整理与归档
-├── agents-md/            # 通用能力：编写与维护 AGENTS.md
-├── readme/               # 通用能力：编写与维护 README.md
-├── docs/                 # 维护过程与设计记录（不随 skills CLI 分发）
-├── README.md
-└── LICENSE
-```
+> 启用 ata，担任 worker。读取 docs/tasks/T-001/T-001.md，在授权范围内完成任务并提交卡片指定的报告。
 
-## 安装
+收到结果后让 master 验收。需要再次委托时，转交原卡和包含本轮要求的最新审查。自动派发和内置 subagent 分别需要用户明确授权。用户可临时调整当前流程，也可明确授权 master 在给定范围内自行编排。原有操作权限和验收责任继续有效。
 
-通过 [`skills`](https://github.com/vercel-labs/skills) CLI 从 GitHub 安装。先查看全部可安装 Skill（不修改本机）：
+## 安装与更新
+
+使用本地开发版时，从所需分支的工作目录复制下表中的 Skill 目录到 Agent 识别的同一个 skills 根目录，保留目录名、`SKILL.md` 和 `references/`。更新前核对本地修改，备份后按同一版本同步。已运行的会话可重新读取入口与角色卡，或开启新会话。
+
+| 用途 | 目录 |
+|---|---|
+| 核心协议与交接 | [ata](ata/SKILL.md) |
+| master 阶段工作流 | [ata-init](ata-init/SKILL.md)、[ata-planning](ata-planning/SKILL.md)、[ata-execution](ata-execution/SKILL.md) |
+| 文档生命周期与资料归属 | [ata-documents](ata-documents/SKILL.md) |
+| 通用写作工具 | [to-plan](to-plan/SKILL.md)、[to-spec](to-spec/SKILL.md)、[scratchpad](scratchpad/SKILL.md)、[agents-md](agents-md/SKILL.md)、[readme](readme/SKILL.md) |
+
+master 推荐安装全套。只执行任务的 worker 可以只装 `ata`，由 master 随卡提供报告文档头及其他必需指导。经常维护项目文档时建议配齐相关 Skill。仓库根目录的 `docs/` 仅供维护者参考。
+
+也可用 [skills CLI](https://github.com/vercel-labs/skills) 从 GitHub 获取远端版本。远端安装和更新不包含仅保存在本地分支的改动。使用本地开发版期间，请避免用远端更新覆盖本地文件。
 
 ```powershell
 npx skills@latest add spikeRHCgit/ata-skill --list
-```
-
-安装整套 Skill：
-
-```powershell
 npx skills@latest add spikeRHCgit/ata-skill
-```
 
-按角色或需要选择性安装（示例）：
-
-```powershell
-# master 完整套件
-npx skills@latest add spikeRHCgit/ata-skill -s ata,ata-init,ata-planning,ata-execution,ata-documents,to-plan,to-spec,scratchpad,agents-md,readme
-
-# worker 最小安装（如需编写项目文档，可额外加装 ata-documents / readme）
+# 只安装核心协议
 npx skills@latest add spikeRHCgit/ata-skill -s ata
-```
 
-## 使用
-
-启用 `ata` 时明确告诉 Agent 它的身份：
-
-- **master**：例如「你是 ata 的 master」，它会读取 [`ata/references/master.md`](ata/references/master.md) 并按 `docs/STATUS.md` 路由到对应工作流。
-- **worker**：master 派工时会给出转手指令，例如「你是 ata 的 worker。读取 `docs/tasks/T-001/T-001.md` 并执行。」，把它发给 worker 所在的 Agent，它会读取 [`ata/references/worker.md`](ata/references/worker.md) 与对应任务卡。
-
-身份未指明时，Agent 会先确认：「这次我是 ata 的 master 还是 worker？」
-
-## 如何安排一次交付
-
-master 先写出一条能试用的路径和关键反例。实施 worker 用最小的定向验证证明行为，报告中留下版本、变更、证据和限制。复杂交互先看代表性画面，规则变更优先用改前失败、改后通过的同一检查。
-
-存在账号隔离、数据丢失等风险时，可由另一位外部 worker 按原标准独立验收。用例可以提前准备，执行时核准同一交付版本。master 复核后区分实施缺陷、证据缺口和中断续作，只处理缺口。使用方法见[任务卡](ata/references/task-card.md)和[审查规则](ata/references/task-review.md)。
-
-## 更新
-
-```powershell
-# 更新指定 skill（全局安装时加 -g）
+# 更新通过 CLI 安装的远端版本
 npx skills@latest update ata ata-init ata-planning ata-execution ata-documents to-plan to-spec scratchpad agents-md readme
 ```
 
-## 许可证
+## 如何确认交接有效
 
-本项目采用 [MIT License](LICENSE)。你可以自由使用、复制、修改、发布和再授权本项目，但必须保留原始版权与许可声明。
+1. **恢复现场**: 新会话从项目入口和 [STATUS](ata/references/status.md) 能识别当前目标、有效授权、阻塞与下一步。既有状态文件可沿用原表述。
+2. **交付与审查**: 新任务按[任务卡](ata/references/task-card.md)指定路径提交报告。需要补证时，master 按[审查指南](ata/references/task-review.md)在 `review-01.md` 中指明缺口、范围及下一份报告路径。保留既有任务的原路径。
+3. **试用与反馈**: 主路径可安全试用后，master 按约定提供版本和观察点，等待期间只推进已授权且独立的工作。具体边界见[施工流程](ata-execution/SKILL.md#交付试用与等待反馈)。
+
+## 维护入口
+
+[master 角色卡](ata/references/master.md) · [worker 角色卡](ata/references/worker.md) · [项目经验](ata/references/lessons.md) · [MIT 许可证](LICENSE)

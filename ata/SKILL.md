@@ -1,6 +1,6 @@
 ---
 name: ata
-description: "Cross-agent master/worker protocol. The master works with the user, writes task cards and reviews results; workers, often other tools or cheaper models, each execute one task card and report in a separate file alongside it. Use when the user enables ata, says you are the ata master or worker (e.g. 「你是 ata 的 worker。读取 docs/tasks/T-###/T-###.md 并执行。」), asks you to execute a task card under docs/tasks/, or wants one agent to plan and another to implement."
+description: "用户启用 aTa、指定 master 或 worker、要求执行 docs/tasks/ 下的任务卡，或希望多个 Agent 分工交付时使用。负责角色选择、权限与交接入口。"
 ---
 
 # aTa
@@ -21,7 +21,7 @@ aTa 是跨 agent 的协作协议。参与项目的 agent 分为两个角色，�
 
 确认身份后，读取对应的角色卡。路径相对于 ata skill 的根目录，也就是本文件所在的目录。
 
-- `master` 读取 `references/master.md`。
-- `worker` 读取 `references/worker.md`。
+- `master` 读取[角色卡](references/master.md)。
+- `worker` 读取[角色卡](references/worker.md)。
 
-角色卡要完整读完，也只允许读取自己的角色卡，并严格遵循角色卡的指导和规定，之后还要读哪些文件，由角色卡指明。
+完整读取自己的角色卡，不预读另一角色卡。按当前工作加载相关指导。项目路径以项目根目录为准，Skill 内的相对链接从所在文件解析。
