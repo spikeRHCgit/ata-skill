@@ -22,12 +22,12 @@ master 按项目入口、有效计划、当前状态与实际产物判断当前�
 
 | 用途 | 目录 |
 |---|---|
-| 核心协议与交接 | [ata](ata/SKILL.md) |
-| master 动态工作流 | [ata-init](ata-init/SKILL.md)、[ata-planning](ata-planning/SKILL.md)、[ata-execution](ata-execution/SKILL.md) |
-| 文档生命周期与资料归属 | [ata-documents](ata-documents/SKILL.md) |
-| 通用写作工具 | [to-plan](to-plan/SKILL.md)、[to-spec](to-spec/SKILL.md)、[scratchpad](scratchpad/SKILL.md)、[idea-book](idea-book/SKILL.md)、[agents-md](agents-md/SKILL.md)、[readme](readme/SKILL.md) |
+| 核心协议与交接 | `ata` |
+| master 动态工作流 | `ata-init`、`ata-planning`、`ata-execution` |
+| 资料归属与文档写法 | `ata-documents` |
+| 通用写作工具 | `to-plan`、`to-spec`、`scratchpad`、`idea-book`、`agents-md`、`readme` |
 
-master 推荐安装全套。只执行任务的 worker 可以只装 `ata`，由 master 随卡提供报告文档头及其他必需指导。经常维护项目文档时建议配齐相关 Skill。仓库根目录的 `docs/` 仅供维护者参考。
+master 推荐安装全套。只执行任务的 worker 可以只装 `ata`，由 master 随卡提供其他必需指导。经常维护项目文档时建议配齐相关 Skill。仓库根目录的 `docs/` 仅供维护者参考。
 
 也可用 [skills CLI](https://github.com/vercel-labs/skills) 从 GitHub 获取远端版本。远端安装和更新不包含仅保存在本地分支的改动。使用本地开发版期间，请避免用远端更新覆盖本地文件。
 
@@ -44,9 +44,9 @@ npx skills@latest update ata ata-init ata-planning ata-execution ata-documents t
 
 ## 如何确认交接有效
 
-1. **恢复现场**: 新会话从项目入口和 [STATUS](ata/references/status.md) 能识别当前目标、有效授权、阻塞与下一步。既有状态文件可沿用原表述。
+1. **恢复现场**: 新会话从项目入口和 `docs/STATUS.md` 能识别当前目标、有效授权、阻塞与下一步。既有状态文件可沿用原表述。
 2. **交付与审查**: 新任务按[任务卡](ata/references/task-card.md)指定路径提交报告。需要补证时，master 按[审查指南](ata/references/task-review.md)在 `review-01.md` 中指明缺口、范围及下一份报告路径。保留既有任务的原路径。
-3. **试用与反馈**: 主路径可安全试用后，master 按约定提供版本和观察点，等待期间只推进已授权且独立的工作。具体边界见[执行流程](ata-execution/SKILL.md#交付试用与等待反馈)。
+3. **试用与反馈**: 主路径可安全试用后，master 按约定提供版本和观察点，等待期间只推进已授权且独立的工作。具体边界见 `ata-execution` 的「交付试用与等待反馈」。
 
 ## 维护入口
 
