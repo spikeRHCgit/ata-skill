@@ -8,7 +8,7 @@ aTa 是一套供多个 Agent 协作开发的 Skill。你和 master 确定目标�
 
 > 启用 ata，担任 master。接手当前项目，先核对现场与当前阶段，简要说明下一步。
 
-master 按项目入口、有效计划、当前状态与实际产物判断阶段。只需讨论时可以要求只读。首次接入已有项目会先核对原有文档、在途任务与工作区改动。
+master 按项目入口、有效计划、当前状态与实际产物判断当前目标与工作安排。只需讨论时可以要求只读。首次接入已有项目会先核对原有文档、在途任务与工作区改动。
 
 默认由用户把 master 给出的指令转交给另一个独立 Agent。下面以首轮任务为例。
 
@@ -18,14 +18,14 @@ master 按项目入口、有效计划、当前状态与实际产物判断阶段�
 
 ## 安装与更新
 
-使用本地开发版时，从所需分支的工作目录复制下表中的 Skill 目录到 Agent 识别的同一个 skills 根目录，保留目录名、`SKILL.md` 和 `references/`。更新前核对本地修改，备份后按同一版本同步。已运行的会话可重新读取入口与角色卡，或开启新会话。
+使用本地开发版时，从所需分支的工作目录复制下表中的 Skill 目录到 Agent 识别的同一个 skills 根目录，保留目录名、`SKILL.md` 和 `references/`。更新前先核对版本差异与本地定制，按授权同步同一版本；无法安全处理的差异先说明，不默认创建备份。已运行的会话可重新读取入口与角色卡，或开启新会话。
 
 | 用途 | 目录 |
 |---|---|
 | 核心协议与交接 | [ata](ata/SKILL.md) |
-| master 阶段工作流 | [ata-init](ata-init/SKILL.md)、[ata-planning](ata-planning/SKILL.md)、[ata-execution](ata-execution/SKILL.md) |
+| master 动态工作流 | [ata-init](ata-init/SKILL.md)、[ata-planning](ata-planning/SKILL.md)、[ata-execution](ata-execution/SKILL.md) |
 | 文档生命周期与资料归属 | [ata-documents](ata-documents/SKILL.md) |
-| 通用写作工具 | [to-plan](to-plan/SKILL.md)、[to-spec](to-spec/SKILL.md)、[scratchpad](scratchpad/SKILL.md)、[agents-md](agents-md/SKILL.md)、[readme](readme/SKILL.md) |
+| 通用写作工具 | [to-plan](to-plan/SKILL.md)、[to-spec](to-spec/SKILL.md)、[scratchpad](scratchpad/SKILL.md)、[idea-book](idea-book/SKILL.md)、[agents-md](agents-md/SKILL.md)、[readme](readme/SKILL.md) |
 
 master 推荐安装全套。只执行任务的 worker 可以只装 `ata`，由 master 随卡提供报告文档头及其他必需指导。经常维护项目文档时建议配齐相关 Skill。仓库根目录的 `docs/` 仅供维护者参考。
 
@@ -39,14 +39,14 @@ npx skills@latest add spikeRHCgit/ata-skill
 npx skills@latest add spikeRHCgit/ata-skill -s ata
 
 # 更新通过 CLI 安装的远端版本
-npx skills@latest update ata ata-init ata-planning ata-execution ata-documents to-plan to-spec scratchpad agents-md readme
+npx skills@latest update ata ata-init ata-planning ata-execution ata-documents to-plan to-spec scratchpad idea-book agents-md readme
 ```
 
 ## 如何确认交接有效
 
 1. **恢复现场**: 新会话从项目入口和 [STATUS](ata/references/status.md) 能识别当前目标、有效授权、阻塞与下一步。既有状态文件可沿用原表述。
 2. **交付与审查**: 新任务按[任务卡](ata/references/task-card.md)指定路径提交报告。需要补证时，master 按[审查指南](ata/references/task-review.md)在 `review-01.md` 中指明缺口、范围及下一份报告路径。保留既有任务的原路径。
-3. **试用与反馈**: 主路径可安全试用后，master 按约定提供版本和观察点，等待期间只推进已授权且独立的工作。具体边界见[施工流程](ata-execution/SKILL.md#交付试用与等待反馈)。
+3. **试用与反馈**: 主路径可安全试用后，master 按约定提供版本和观察点，等待期间只推进已授权且独立的工作。具体边界见[执行流程](ata-execution/SKILL.md#交付试用与等待反馈)。
 
 ## 维护入口
 

@@ -1,7 +1,7 @@
 # ata 套件化设计（v0.3 草案）
 
-> 状态：讨论稿，未定稿。
-> 本稿保留早期的套件命名与职责设想。当前规格编写入口为 [to-spec](../to-spec/SKILL.md)。
+> 状态：**历史设计草案（已归档参考，非现行套件入口）**。
+> 本稿保留早期的套件命名与职责设想，其中 `ata-ad-hoc`、`docs-review`、`code-spec` 及部分互不调用设想已被后续版本演进取代。现行套件清单、协作入口与文档规则请以 [README.md](../README.md) 及各 Skill 正文为准。
 > 位置：仓库根 `docs/`，不进入任何 skill 目录，不随安装分发。
 > 依据：`TEMP_skill-design-guide.md`、2026-10-27 讨论记录、当前 `SKILL.md`、`references/`、`workflows/`。
 
